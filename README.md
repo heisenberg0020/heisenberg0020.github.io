@@ -1,4 +1,4 @@
-# 学术个人主页模板
+# Gavin FANG 的个人主页
 
 主页入口：
 
@@ -6,7 +6,7 @@
 - **Blog**：统一收录 Publications、Projects 和 Essays（个人随笔）
 - **写随记**：登录后的可视化写作入口，随记显示在 Blog 的「随记」分类。
 
-Research 和 Interests 已从主页移除。
+Blog 有公开条目时会显示分类筛选。
 
 ## 网页写随记
 
@@ -39,12 +39,14 @@ Research 和 Interests 已从主页移除。
 
 编辑根目录的 **`content.js`**：
 
-- `name`：姓名
-- `initials`：没有头像时显示的姓名缩写
-- `title`、`tagline`：头衔和一句话介绍
-- `location`、`affiliation`：所在地和机构
-- `links`：邮箱、GitHub、Google Scholar、ORCID 等
-- `about`：个人介绍；数组里每一项是一个自然段
+- `name`：正式署名，用于页脚和浏览器标题
+- `displayName`：可选，设置大标题展示的名（`given`）与斜体姓（`family`）
+- `initials`：没有头像时显示的备用署名
+- `tagline`：供搜索结果使用的一句话介绍
+- `location`：页脚的地点
+- `profilePhoto`：头像的文件路径
+- `links`：正文下方的 GitHub 等链接
+- `about`：个人介绍，每项一个自然段。咖啡邀约里的邮箱在这段正文中修改
 
 ### 2. 新增论文、项目或随笔
 
@@ -89,13 +91,13 @@ contentUrl: "essays/your-essay.html",
 
 ## 如何替换头像？
 
-把竖版照片命名为 `profile.jpg`，放到：
+把方形头像命名为 `profile.jpg`，放到：
 
 ```text
 assets/images/profile.jpg
 ```
 
-推荐比例约 4:5。没有照片时会显示 `content.js` 里的姓名缩写。
+推荐比例为 1:1。没有图片时会显示 `content.js` 里的备用署名。
 
 ## 本地预览
 
@@ -120,7 +122,8 @@ python3 -m http.server 8000
 ├── blog-data.js             # 论文、项目、随笔都在这里编辑
 ├── essays/                  # 长篇 Essay、Markdown 源文件和图表
 ├── assets/
-│   ├── css/style.css        # 视觉样式
+│   ├── css/home.css         # 主页排版和公共导航
+│   ├── css/style.css        # 博客、文章和写作入口的基础样式
 │   ├── images/profile.jpg   # 头像
 │   └── js/
 │       ├── main.js          # About 页面逻辑

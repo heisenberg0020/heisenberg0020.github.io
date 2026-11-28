@@ -1,39 +1,16 @@
-/*
- * ================================================================
- *  EDIT THIS FILE — 你的主页内容都在这里修改
- * ================================================================
- *
- * 说明：
- * 1. 修改引号里的文字即可；不要删除逗号、引号或括号。
- * 2. 不想展示的链接或条目，可以删掉对应的 {...} 整段。
- * 3. 头像：把照片命名为 profile.jpg，放到 assets/images/ 文件夹。
- * 4. 所有网址都要以 https:// 或 mailto: 开头。
- */
-
+// about 支持含链接的 HTML 段落。links 中的链接另起一行。
 window.SITE_CONTENT = {
-  // ---------- 基本信息 ----------
   name: "Gavin FANG",
+  displayName: { given: "Gavin", family: "Fang" },
   initials: "Heisenberg",
-  title: "3rd Year MATH+CS UG",
-  tagline: "Machine Learning and Deep learning",
   location: "Hong Kong",
-  affiliation: "Hong Kong University of Science and Technology",
   profilePhoto: "assets/images/profile.jpg",
-
-  // ---------- 左侧联系方式 ----------
-  links: [
-    { label: "Email", url: "mailto:fgm0020@outlook.com" },
-    { label: "GitHub", url: "https://github.com/heisenberg0020" },
-    //{ label: "Google Scholar", url: "https://scholar.google.com/" },
-    //{ label: "ORCID", url: "https://orcid.org/" },
-  ],
-
-  // ---------- About ----------
-  // 每一个引号中的段落会自动显示为一个自然段。
+  tagline: "Gavin FANG studies maths, computer science and recommender systems at HKUST.",
   about: [
-    "Hi there. This is Guanming FANG's personal web, with some blogs",
-    //"Use a second paragraph for your background, education, previous experience, or collaborators. You may add or remove paragraphs freely.",
-    "I am currently investigate Recommendation system. If you like ML DL or just curious about me ,feel free for a coffee chat.",
+    "I’m Guanming. I’m a third-year mathematics and computer science student at the Hong Kong University of Science and Technology.",
+    'These days I’m looking into recommender systems. If you’d like to talk machine learning over coffee, <a href="mailto:fgm0020@outlook.com">email me</a>.',
   ],
-
+  links: [
+    { label: "GitHub", url: "https://github.com/heisenberg0020" },
+  ],
 };

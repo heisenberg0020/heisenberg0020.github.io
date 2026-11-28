@@ -3,54 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Publications, projects, and notes" />
-    <meta name="theme-color" content="#f7f6f2" />
-    <title>Blog</title>
+    <meta name="description" content="Writing by Gavin FANG." />
+    <meta name="theme-color" content="#14243b" />
+    <title>Blog — Gavin FANG</title>
     <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/home.css" />
     <script src="content.js" defer></script>
     <script src="blog-data.js?v=20261021-hidden" defer></script>
     <script src="assets/js/vendor/marked.umd.js" defer></script>
     <script src="assets/js/vendor/purify.min.js" defer></script>
     <script src="assets/js/notes.js?v=20261021" defer></script>
-    <script src="assets/js/blog.js?v=20261021-notes" defer></script>
+    <script src="assets/js/blog.js?v=navy" defer></script>
   </head>
-  <body>
+  <body class="letter-site">
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="wordmark" href="index.html" aria-label="Go to homepage">
-          <span class="wordmark-mark" aria-hidden="true"></span>
-          <span data-content="name">Your Name</span>
-        </a>
-
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-          <span></span><span></span><span></span>
-          <span class="sr-only">Toggle navigation</span>
-        </button>
-
-        <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-          <a href="index.html">About</a>
-          <a class="active" href="blog.html">Blog</a>
-          <a class="writer-link" href="admin/">写随记</a>
-        </nav>
-      </div>
+    <header class="letter-header">
+      <a class="site-handle" href="index.html">Heisenberg</a>
+      <nav class="letter-nav" aria-label="Main navigation">
+        <a href="index.html">About</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+        <a href="admin/" lang="zh-CN">写随记</a>
+      </nav>
     </header>
 
-    <main id="main-content" class="blog-shell">
+    <main id="main-content" class="blog-shell" tabindex="-1">
       <div id="blog-index">
         <header class="blog-hero">
-          <p class="eyebrow">Writing &amp; Work</p>
           <h1>Blog</h1>
-          <p>Publications, projects, and personal notes—all in one place.</p>
         </header>
 
-        <div id="blog-filters" class="blog-filters" aria-label="Filter blog posts">
-          <button class="active" type="button" data-filter="all">All</button>
-          <button type="button" data-filter="publication">Publications</button>
-          <button type="button" data-filter="project">Projects</button>
-          <button type="button" data-filter="essay">Essays</button>
-          <button type="button" data-filter="note">随记</button>
+        <div id="blog-filters" class="blog-filters" role="group" aria-label="Filter blog posts" hidden>
+          <button class="active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="publication" aria-pressed="false">Publications</button>
+          <button type="button" data-filter="project" aria-pressed="false">Projects</button>
+          <button type="button" data-filter="essay" aria-pressed="false">Essays</button>
+          <button type="button" data-filter="note" aria-pressed="false">随记</button>
         </div>
 
         <div id="blog-list" class="blog-list" aria-live="polite"></div>
@@ -62,9 +50,9 @@
       </article>
     </main>
 
-    <footer class="site-footer">
-      <p>© <span id="current-year"></span> <span data-content="name">Your Name</span></p>
-      <p>Publications, projects, and notes.</p>
+    <footer class="letter-footer">
+      <span data-content="location">Hong Kong</span>
+      <span data-content="name">Gavin FANG</span>
     </footer>
   </body>
 </html>

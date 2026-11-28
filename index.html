@@ -2,77 +2,43 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Academic personal homepage" />
-    <meta name="theme-color" content="#f7f6f2" />
-    <title>Academic Homepage</title>
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Gavin FANG studies maths, computer science and recommender systems at HKUST." />
+    <meta name="theme-color" content="#14243b" />
+    <title>Gavin FANG</title>
+    <link rel="stylesheet" href="assets/css/home.css" />
     <script src="content.js" defer></script>
     <script src="assets/js/main.js" defer></script>
   </head>
-  <body>
+  <body class="letter-site">
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="wordmark" href="#about" aria-label="Go to About">
-          <span class="wordmark-mark" aria-hidden="true"></span>
-          <span data-content="name">Your Name</span>
-        </a>
-
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-          <span></span><span></span><span></span>
-          <span class="sr-only">Toggle navigation</span>
-        </button>
-
-        <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-          <a class="active" href="index.html">About</a>
-          <a href="blog.html">Blog</a>
-          <a class="writer-link" href="admin/">写随记</a>
-        </nav>
-      </div>
+    <header class="letter-header">
+      <a class="site-handle" href="index.html">Heisenberg</a>
+      <nav class="letter-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="admin/" lang="zh-CN">写随记</a>
+      </nav>
     </header>
 
-    <div class="page-shell">
-      <aside class="profile-card" aria-label="Profile">
-        <div class="portrait-wrap">
-          <img id="profile-photo" class="portrait" alt="" hidden />
-          <div id="profile-placeholder" class="portrait-placeholder" aria-hidden="true">
-            <span data-content="initials">YN</span>
-          </div>
+    <main id="main-content" class="letter-main" tabindex="-1">
+      <section id="about" class="profile-letter" aria-labelledby="author-name">
+        <div class="letter-copy">
+          <h1 id="author-name">Gavin <i>Fang</i></h1>
+          <div id="about-content"></div>
+          <div id="profile-links" class="letter-contacts"></div>
         </div>
+        <div class="profile-avatar">
+          <img id="profile-photo" alt="" width="896" height="896" hidden />
+          <span id="profile-placeholder" class="avatar-initials" data-content="initials" aria-hidden="true">Heisenberg</span>
+        </div>
+      </section>
+    </main>
 
-        <h1 data-content="name">Your Name</h1>
-        <p class="profile-title" data-content="title">Your title or short bio</p>
-
-        <dl class="profile-facts">
-          <div>
-            <dt>Based in</dt>
-            <dd data-content="location">City, Country</dd>
-          </div>
-          <div>
-            <dt>Affiliation</dt>
-            <dd data-content="affiliation">Your Institution</dd>
-          </div>
-        </dl>
-
-        <div id="profile-links" class="profile-links" aria-label="Profile links"></div>
-      </aside>
-
-      <main id="main-content" class="main-content">
-        <section id="about" class="content-section hero-section">
-          <p class="eyebrow">Hello, I’m</p>
-          <h2 data-content="name">Your Name</h2>
-          <p class="lead" data-content="tagline">A one-sentence introduction to your work.</p>
-          <div id="about-content" class="prose"></div>
-        </section>
-
-      </main>
-    </div>
-
-    <footer class="site-footer">
-      <p>© <span id="current-year"></span> <span data-content="name">Your Name</span></p>
-      <p>Built as a lightweight academic homepage.</p>
+    <footer class="letter-footer">
+      <span data-content="location">Hong Kong</span>
+      <span data-content="name">Gavin FANG</span>
     </footer>
   </body>
 </html>
