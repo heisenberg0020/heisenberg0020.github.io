@@ -1,0 +1,232 @@
+.letter-site {
+  --letter-blue: #203d72;
+  --letter-ink: #20242b;
+  --letter-muted: #536176;
+  --letter-edge: #bdc8d4;
+  --letter-paper: #fafbf9;
+  --letter-serif: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --letter-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --letter-width: min(100% - clamp(40px, 12vw, 160px), 1024px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--letter-paper);
+  color: var(--letter-ink);
+  font: 1rem/1.5 var(--letter-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.letter-site *, .letter-site *::before, .letter-site *::after {
+  box-sizing: border-box;
+}
+
+.letter-site a { color: var(--letter-blue); }
+.letter-site a:focus-visible {
+  outline: 2px solid var(--letter-blue);
+  outline-offset: 5px;
+}
+
+.letter-site .skip-link {
+  position: absolute;
+  inset: 0 auto auto 16px;
+  z-index: 2;
+  transform: translateY(-140%);
+  padding: 9px 14px;
+  background: var(--letter-blue);
+  color: white;
+}
+.letter-site .skip-link:focus { transform: none; }
+
+.letter-header, .letter-footer, .letter-main {
+  width: var(--letter-width);
+  margin-inline: auto;
+}
+
+.letter-header, .letter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.letter-header {
+  min-height: 91px;
+  border-bottom: 1px solid var(--letter-edge);
+}
+
+.site-handle {
+  color: var(--letter-blue);
+  font: italic 25px/1 var(--letter-serif);
+  text-decoration: none;
+}
+
+.letter-nav {
+  display: flex;
+  gap: clamp(18px, 3vw, 35px);
+}
+
+.letter-nav a, .letter-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 14px/1.2 var(--letter-sans);
+  text-decoration: none;
+}
+
+.letter-nav a[aria-current="page"], .letter-nav a:hover,
+.letter-footer a:hover, .site-handle:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.letter-main {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  padding-block: clamp(60px, 8vh, 106px);
+}
+
+.profile-letter {
+  display: grid;
+  grid-template-columns: minmax(0, 590px) auto;
+  grid-template-areas: "name stamp" "copy stamp";
+  align-items: start;
+  justify-content: space-between;
+  column-gap: clamp(40px, 6vw, 90px);
+}
+
+.profile-letter h1 {
+  grid-area: name;
+  margin: 0 0 clamp(20px, 2.6vw, 36px);
+  color: var(--letter-blue);
+  font: normal clamp(72px, 7.3vw, 104px)/0.98 var(--letter-serif);
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+.letter-copy {
+  grid-area: copy;
+  max-width: 29em;
+  font: normal clamp(20px, 1.65vw, 24px)/1.51 var(--letter-serif);
+}
+
+.letter-copy p { margin: 0 0 0.85em; }
+.letter-copy p:last-child { margin-bottom: 0; }
+
+.letter-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin-top: clamp(16px, 2.5vw, 30px);
+  font: 16px/1.3 var(--letter-sans);
+}
+
+.letter-contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.letter-contacts a:hover { text-decoration-thickness: 2px; }
+
+.avatar-stamp {
+  grid-area: stamp;
+  align-self: center;
+  width: clamp(170px, 20vw, 252px);
+  margin: 0 clamp(3px, 2vw, 30px) 1.6em 0;
+  transform: rotate(4deg);
+  filter: drop-shadow(1px 2px 1px rgb(25 56 95 / 14%));
+}
+
+.stamp-paper {
+  --perf: 14px;
+  --hole: 3.6px;
+  display: grid;
+  gap: 7px;
+  padding: 16px 16px 11px;
+  position: relative;
+  isolation: isolate;
+  color: var(--letter-blue);
+}
+
+.stamp-paper::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #e1e9ee;
+  mask:
+    radial-gradient(circle at top, transparent var(--hole), black calc(var(--hole) + .65px)) top / var(--perf) 100% repeat-x,
+    radial-gradient(circle at bottom, transparent var(--hole), black calc(var(--hole) + .65px)) bottom / var(--perf) 100% repeat-x,
+    radial-gradient(circle at left, transparent var(--hole), black calc(var(--hole) + .65px)) left / 100% var(--perf) repeat-y,
+    radial-gradient(circle at right, transparent var(--hole), black calc(var(--hole) + .65px)) right / 100% var(--perf) repeat-y;
+  mask-composite: intersect;
+}
+
+.stamp-paper img, .stamp-initials {
+  display: grid;
+  place-content: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.stamp-initials {
+  background: var(--letter-blue);
+  color: var(--letter-paper);
+  font: italic clamp(16px, 2.9vw, 38px)/1 var(--letter-serif);
+}
+
+.stamp-paper [hidden] { display: none; }
+.stamp-place {
+  font: italic clamp(17px, 2vw, 23px)/1.1 var(--letter-serif);
+  text-align: center;
+}
+
+.letter-footer {
+  min-height: 85px;
+  margin-top: auto;
+  border-top: 1px solid var(--letter-edge);
+  color: var(--letter-muted);
+  font: 13px/1.4 var(--letter-sans);
+}
+.letter-footer a { font-size: 13px; }
+
+@media (max-width: 680px) {
+  .letter-header { min-height: 70px; }
+  .site-handle { font-size: 22px; }
+  .letter-main { padding-block: 49px; }
+  .profile-letter {
+    grid-template-areas: "name stamp" "copy copy";
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 31px 15px;
+    align-items: center;
+  }
+  .profile-letter h1 {
+    margin: 0;
+    max-width: 6.3ch;
+    font-size: clamp(53px, 16vw, 85px);
+  }
+  .avatar-stamp {
+    width: clamp(96px, 30vw, 156px);
+    margin: 0 4px 0 0;
+  }
+  .stamp-paper {
+    --perf: 10px;
+    --hole: 2.5px;
+    gap: 4px;
+    padding: 9px 9px 7px;
+  }
+  .stamp-place { font-size: 15px; }
+  .letter-copy { font-size: clamp(20px, 4.9vw, 23px); }
+  .letter-footer { min-height: 65px; }
+}
+
+@media (forced-colors: active) {
+  .stamp-paper { border: 1px solid; }
+}

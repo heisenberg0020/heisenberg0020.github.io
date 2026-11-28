@@ -2,79 +2,46 @@
   "use strict";
 
   const content = window.SITE_CONTENT;
-  if (!content) {
-    console.error("SITE_CONTENT is missing. Check content.js.");
-    return;
-  }
+  if (!content) return;
 
-  const textFields = [
-    "name",
-    "initials",
-    "title",
-    "tagline",
-    "location",
-    "affiliation",
-  ];
-
-  textFields.forEach((field) => {
-    document.querySelectorAll(`[data-content="${field}"]`).forEach((element) => {
-      element.textContent = content[field] || "";
-    });
+  document.querySelectorAll("[data-content]").forEach((element) => {
+    element.textContent = content[element.dataset.content] || "";
   });
-
-  document.title = `${content.name} — Academic Homepage`;
+  document.title = content.name;
   document.querySelector('meta[name="description"]').content = content.tagline;
+  document.getElementById("current-year").textContent = new Date().getFullYear();
 
   const photo = document.getElementById("profile-photo");
-  const photoPlaceholder = document.getElementById("profile-placeholder");
+  const placeholder = document.getElementById("profile-placeholder");
   if (content.profilePhoto) {
-    photo.src = content.profilePhoto;
-    photo.alt = `${content.name} portrait`;
     photo.addEventListener("load", () => {
+      placeholder.hidden = true;
       photo.hidden = false;
-      photoPlaceholder.hidden = true;
     });
     photo.addEventListener("error", () => {
       photo.hidden = true;
-      photoPlaceholder.hidden = false;
+      placeholder.hidden = false;
     });
+    photo.alt = `${content.name}’s avatar`;
+    photo.src = content.profilePhoto;
   }
 
-  const createExternalLink = (item) => {
-    const anchor = document.createElement("a");
-    anchor.href = item.url;
-    anchor.textContent = item.label;
-    if (!item.url.startsWith("mailto:")) {
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer";
-    }
-    return anchor;
-  };
-
-  const profileLinks = document.getElementById("profile-links");
-  (content.links || []).forEach((item) => profileLinks.appendChild(createExternalLink(item)));
-
-  const aboutContent = document.getElementById("about-content");
+  const about = document.getElementById("about-content");
   (content.about || []).forEach((paragraph) => {
-    const element = document.createElement("p");
-    element.innerHTML = paragraph;
-    aboutContent.appendChild(element);
+    const p = document.createElement("p");
+    p.innerHTML = paragraph;
+    about.appendChild(p);
   });
 
-  document.getElementById("current-year").textContent = new Date().getFullYear();
-
-  const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.getElementById("site-nav");
-  menuButton.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
+  const contacts = document.getElementById("profile-links");
+  (content.links || []).forEach((item) => {
+    const a = document.createElement("a");
+    a.href = item.url;
+    a.textContent = item.label;
+    if (!item.url.startsWith("mailto:")) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+    contacts.appendChild(a);
   });
-
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-    });
-  });
-
 })();

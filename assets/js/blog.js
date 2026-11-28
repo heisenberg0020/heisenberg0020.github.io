@@ -19,13 +19,6 @@
   document.title = `Blog — ${site.name || "Your Name"}`;
   document.getElementById("current-year").textContent = new Date().getFullYear();
 
-  const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.getElementById("site-nav");
-  menuButton.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-  });
-
   const formatDate = (date) =>
     new Intl.DateTimeFormat("en", {
       year: "numeric",
@@ -61,6 +54,8 @@
     const list = document.getElementById("blog-list");
     const visiblePosts = posts.filter((post) => filter === "all" || post.type === filter);
 
+    document.getElementById("blog-filters").hidden = posts.length === 0;
+
     list.innerHTML = visiblePosts
       .map((post) => {
         const isExternal = Boolean(post.url);
@@ -86,12 +81,14 @@
       })
       .join("");
 
+    const showNotesError = notesFailed && (filter === "all" || filter === "note");
     if (!visiblePosts.length && loading) {
       list.innerHTML = '<p class="empty-state" role="status">Loading posts…</p>';
-    } else if (!visiblePosts.length) {
-      list.innerHTML = '<p class="empty-state">No posts in this category yet.</p>';
+    } else if (!visiblePosts.length && !showNotesError) {
+      const message = filter === "all" ? "No posts yet." : "No posts in this category yet.";
+      list.innerHTML = `<p class="empty-state">${message}</p>`;
     }
-    if (notesFailed && (filter === "all" || filter === "note")) {
+    if (showNotesError) {
       list.insertAdjacentHTML("beforeend", '<p class="content-error" role="status">Notes could not be loaded. Please refresh to try again.</p>');
     }
   };
@@ -134,6 +131,7 @@
     button.addEventListener("click", () => {
       document.querySelectorAll("[data-filter]").forEach((item) => {
         item.classList.toggle("active", item === button);
+        item.setAttribute("aria-pressed", String(item === button));
       });
       activeFilter = button.dataset.filter;
       renderList(activeFilter);
