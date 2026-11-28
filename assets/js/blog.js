@@ -17,7 +17,7 @@
     element.textContent = site.name || "Your Name";
   });
   document.title = `Blog — ${site.name || "Your Name"}`;
-  document.getElementById("current-year").textContent = new Date().getFullYear();
+  document.querySelector('[data-content="location"]').textContent = site.location || "";
 
   const formatDate = (date) =>
     new Intl.DateTimeFormat("en", {

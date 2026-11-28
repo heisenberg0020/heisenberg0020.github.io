@@ -521,7 +521,9 @@ a:hover {
 
 .letter-site .blog-shell {
   --ink: var(--letter-ink);
-  --accent: var(--letter-blue);
+  --accent: var(--letter-accent);
+  --paper: var(--letter-paper);
+  --accent-soft: #253850;
   --muted: var(--letter-muted);
   --line: var(--letter-edge);
   --serif: var(--letter-serif);

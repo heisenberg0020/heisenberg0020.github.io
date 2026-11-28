@@ -39,13 +39,14 @@ Blog 有公开条目时会显示分类筛选。
 
 编辑根目录的 **`content.js`**：
 
-- `name`：姓名
+- `name`：正式署名，用于页脚和浏览器标题
+- `displayName`：可选，设置大标题展示的名（`given`）与斜体姓（`family`）
 - `initials`：没有头像时显示的备用署名
 - `tagline`：供搜索结果使用的一句话介绍
-- `location`：头像下方的地点
+- `location`：页脚的地点
 - `profilePhoto`：头像的文件路径
-- `links`：邮箱、GitHub、Google Scholar、ORCID 等
-- `about`：个人介绍；数组里每一项是一个自然段
+- `links`：正文下方的 GitHub 等链接
+- `about`：个人介绍，每项一个自然段。咖啡邀约里的邮箱在这段正文中修改
 
 ### 2. 新增论文、项目或随笔
 

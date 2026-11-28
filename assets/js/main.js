@@ -9,7 +9,14 @@
   });
   document.title = content.name;
   document.querySelector('meta[name="description"]').content = content.tagline;
-  document.getElementById("current-year").textContent = new Date().getFullYear();
+  const heading = document.getElementById("author-name");
+  if (content.displayName?.given && content.displayName?.family) {
+    const family = document.createElement("i");
+    family.textContent = content.displayName.family;
+    heading.replaceChildren(content.displayName.given + " ", family);
+  } else {
+    heading.textContent = content.name;
+  }
 
   const photo = document.getElementById("profile-photo");
   const placeholder = document.getElementById("profile-placeholder");
@@ -39,6 +46,10 @@
     a.href = item.url;
     a.textContent = item.label;
     if (!item.url.startsWith("mailto:")) {
+      const arrow = document.createElement("span");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = " ↗";
+      a.appendChild(arrow);
       a.target = "_blank";
       a.rel = "noopener noreferrer";
     }
