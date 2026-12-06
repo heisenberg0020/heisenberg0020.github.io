@@ -10,13 +10,7 @@
   document.title = content.name;
   document.querySelector('meta[name="description"]').content = content.tagline;
   const heading = document.getElementById("author-name");
-  if (content.displayName?.given && content.displayName?.family) {
-    const family = document.createElement("i");
-    family.textContent = content.displayName.family;
-    heading.replaceChildren(content.displayName.given + " ", family);
-  } else {
-    heading.textContent = content.name;
-  }
+  heading.textContent = `Hi, I’m ${content.displayName?.given || content.name}.`;
 
   const photo = document.getElementById("profile-photo");
   const placeholder = document.getElementById("profile-placeholder");
@@ -55,4 +49,33 @@
     }
     contacts.appendChild(a);
   });
+
+  const renderRecentNotes = async () => {
+    const list = document.getElementById("recent-notes");
+    try {
+      const notes = await window.SITE_NOTES.load();
+      notes.sort((a, b) => b.date.localeCompare(a.date));
+      const items = notes.slice(0, 3).map((note) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.className = "entry-title";
+        link.href = `blog.html?post=${encodeURIComponent(note.slug)}`;
+        link.textContent = note.title;
+        const date = document.createElement("time");
+        date.dateTime = note.date;
+        date.textContent = note.date;
+        item.append(link, date);
+        return item;
+      });
+      if (!items.length) {
+        const empty = document.createElement("li");
+        empty.textContent = "No public notes yet.";
+        items.push(empty);
+      }
+      list.replaceChildren(...items);
+    } catch {
+      list.firstElementChild.textContent = "Couldn’t load the latest notes.";
+    }
+  };
+  renderRecentNotes();
 })();

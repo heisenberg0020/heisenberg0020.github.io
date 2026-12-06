@@ -4,17 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Gavin FANG studies maths, computer science and recommender systems at HKUST." />
-    <meta name="theme-color" content="#14243b" />
+    <meta name="theme-color" content="#faf9f5" />
     <title>Gavin FANG</title>
     <link rel="stylesheet" href="assets/css/home.css" />
     <script src="content.js" defer></script>
+    <script src="assets/js/notes.js" defer></script>
     <script src="assets/js/main.js" defer></script>
   </head>
   <body class="letter-site">
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <header class="letter-header">
-      <a class="site-handle" href="index.html">Heisenberg</a>
+      <a class="site-handle" href="index.html"><span class="notebook-mark" aria-hidden="true"></span>Heisenberg</a>
       <nav class="letter-nav" aria-label="Main navigation">
         <a href="index.html" aria-current="page">About</a>
         <a href="blog.html">Blog</a>
@@ -25,13 +26,28 @@
     <main id="main-content" class="letter-main" tabindex="-1">
       <section id="about" class="profile-letter" aria-labelledby="author-name">
         <div class="letter-copy">
-          <h1 id="author-name">Gavin <i>Fang</i></h1>
+          <h1 id="author-name">Hi, I’m Gavin.</h1>
           <div id="about-content"></div>
           <div id="profile-links" class="letter-contacts"></div>
         </div>
-        <div class="profile-avatar">
+        <figure class="profile-avatar">
           <img id="profile-photo" alt="" width="896" height="896" hidden />
           <span id="profile-placeholder" class="avatar-initials" data-content="initials" aria-hidden="true">Heisenberg</span>
+          <figcaption data-content="location">Hong Kong</figcaption>
+        </figure>
+      </section>
+      <section class="notebook-section" aria-labelledby="work-heading">
+        <h2 id="work-heading">Selected work</h2>
+        <div>
+          <a class="entry-title" href="https://github.com/heisenberg0020/research-discovery-workflow">Research Discovery Workflow <span aria-hidden="true">↗</span></a>
+          <p>A workflow for turning a literature review into a research question and an experiment plan.</p>
+        </div>
+      </section>
+      <section class="notebook-section" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Recent notes</h2>
+        <div>
+          <ul id="recent-notes" aria-live="polite"><li>Loading notes…</li></ul>
+          <a class="archive-link" href="blog.html">Open the blog <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </main>
