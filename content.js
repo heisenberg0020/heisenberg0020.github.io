@@ -7,7 +7,7 @@ window.SITE_CONTENT = {
   profilePhoto: "assets/images/profile.jpg",
   tagline: "Gavin FANG studies maths, computer science and recommender systems at HKUST.",
   about: [
-    "I’m Guanming. I’m a third-year mathematics and computer science student at the Hong Kong University of Science and Technology.",
+    "I’m a third-year mathematics and computer science student at the Hong Kong University of Science and Technology.",
     'Lately I’ve been wondering what we actually learn when a recommender gets the next click right. If you’d like to talk machine learning over coffee, <a href="mailto:fgm0020@outlook.com">email me</a>.',
   ],
   links: [
